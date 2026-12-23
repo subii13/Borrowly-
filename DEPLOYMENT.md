@@ -57,6 +57,8 @@ Optional: run the end-to-end suite against the deployment (it **re-seeds the dat
 E2E_BASE_URL=https://<app> npx playwright test
 ```
 
+- In Supabase, open **Advisors → Security Advisor** and rerun it: there should be no "RLS disabled in public" errors.
+
 ## Demo data on the live site
 
 - The demo is designed to be explored on a seeded database. As admin, **Settings → Reset demo data** restores it (only when `DEMO_MODE=true`).

@@ -25,6 +25,13 @@
 - React escapes output by default. No `dangerouslySetInnerHTML` is used anywhere.
 - Error messages shown to users come from `AppError` only. Unexpected errors are logged on the server and replaced with a generic message.
 
+## Database exposure (Supabase Data API)
+
+- Supabase publishes the `public` schema through an auto-generated API. Borrowly does not use it, so migration `20261223000000_lock_down_data_api` enables **Row Level Security on every table with no policies** (default deny) and revokes all table privileges from the `anon` and `authenticated` roles.
+- Prisma connects as the table owner, which bypasses RLS, so authorization stays in the domain services described above.
+- **Every new table needs `ALTER TABLE "X" ENABLE ROW LEVEL SECURITY;` in its migration.** `tests/integration/database-security.test.ts` fails if one is missed.
+- Supabase's Security Advisor may still show the *info*-level note "RLS enabled, no policy". That is intentional.
+
 ## Uploads
 
 - Authenticated only. The `Origin` header must match the host. Rate-limited to 30 per minute per user.
